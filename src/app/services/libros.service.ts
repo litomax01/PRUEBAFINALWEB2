@@ -19,9 +19,8 @@ export class LibrosService {
   private nextId = 3;
 
   getAll(): Observable<Libro[]> { return of([...this.libros]); }
-
   add(libro: Libro): Observable<Libro> {
-    const nuevo: Libro = { ...libro, id: this.nextId++, fecha: libro.fecha ?? new Date() };
+    const nuevo = { ...libro, id: this.nextId++, fecha: new Date() };
     this.libros = [...this.libros, nuevo];
     return of(nuevo);
   }

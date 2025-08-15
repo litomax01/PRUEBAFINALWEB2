@@ -1,0 +1,16 @@
+<app-navbar></app-navbar>
+<main style="padding:16px">
+  <h2>Login</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Email</label>
+    <input type="email" formControlName="email">
+    <div *ngIf="form.controls.email.touched && form.controls.email.invalid">Email válido requerido</div>
+
+    <label>Contraseña</label>
+    <input type="password" formControlName="password">
+    <div *ngIf="form.controls.password.touched && form.controls.password.invalid">Mínimo 6 caracteres</div>
+
+    <button type="submit" [disabled]="form.invalid">Ingresar</button>
+    <p style="color:red" *ngIf="msg">{{ msg }}</p>
+  </form>
+</main>

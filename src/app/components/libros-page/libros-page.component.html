@@ -1,0 +1,27 @@
+<app-navbar></app-navbar>
+<main style="padding:16px">
+  <h2>Libros</h2>
+
+  <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
+    <label>Descuento (%):</label>
+    <input type="number" [(ngModel)]="descuento" style="width:80px">
+  </div>
+
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>TÍTULO</th><th>Autor</th><th>Año</th><th>Fecha</th><th>Precio</th><th>Precio c/ desc.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let l of (libros$ | async)">
+        <td>{{ l.titulo | uppercase }}</td>
+        <td>{{ l.autor }}</td>
+        <td>{{ l.anio }}</td>
+        <td>{{ l.fecha | date:'mediumDate' }}</td>
+        <td>{{ l.precio | currency }}</td>
+        <td>{{ (l.precio | descuento:descuento) | currency }}</td>
+      </tr>
+    </tbody>
+  </table>
+</main>

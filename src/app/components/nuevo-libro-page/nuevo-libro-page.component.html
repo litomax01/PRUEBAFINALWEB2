@@ -1,0 +1,23 @@
+<app-navbar></app-navbar>
+<main style="padding:16px">
+  <h2>Nuevo Libro</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <label>Título</label>
+    <input formControlName="titulo">
+    <div *ngIf="form.controls.titulo.touched && form.controls.titulo.invalid">Requerido, mínimo 3</div>
+
+    <label>Autor</label>
+    <input formControlName="autor">
+    <div *ngIf="form.controls.autor.touched && form.controls.autor.invalid">Requerido</div>
+
+    <label>Año</label>
+    <input type="number" formControlName="anio">
+    <div *ngIf="form.controls.anio.touched && form.controls.anio.invalid">Mayor a 1900</div>
+
+    <label>Precio</label>
+    <input type="number" step="0.01" formControlName="precio">
+    <div *ngIf="form.controls.precio.touched && form.controls.precio.invalid">Mayor que 0</div>
+
+    <button type="submit" [disabled]="form.invalid">Guardar</button>
+  </form>
+</main>
