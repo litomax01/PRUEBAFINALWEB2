@@ -1,0 +1,9 @@
+{
+  "users": [
+    { "id": 1, "name": "Demo", "email": "demo@books.com", "password": "123456" }
+  ],
+  "books": [
+    { "id": 1, "titulo": "Clean Code", "autor": "Robert C. Martin", "anio": 2008, "precio": 35, "fecha": "2008-08-01" },
+    { "id": 2, "titulo": "You Don't Know JS", "autor": "Kyle Simpson", "anio": 2015, "precio": 28, "fecha": "2015-01-15" }
+  ]
+}

@@ -1,0 +1,10 @@
+<nav style="padding:12px; border-bottom:1px solid #ddd; display:flex; gap:12px;">
+  <a routerLink="/login" *ngIf="!(auth.loggedIn$ | async)">Login</a>
+  <a routerLink="/register" *ngIf="!(auth.loggedIn$ | async)">Registro</a>
+  <a routerLink="/libros" *ngIf="auth.loggedIn$ | async">Libros</a>
+  <a routerLink="/nuevo-libro" *ngIf="auth.loggedIn$ | async">Nuevo Libro</a>
+  <span style="margin-left:auto" *ngIf="auth.loggedIn$ | async">
+    {{ (auth.currentUser$ | async)?.name || (auth.currentUser$ | async)?.email }}
+    <button (click)="logout()" style="margin-left:12px;">Cerrar sesión</button>
+  </span>
+</nav>
