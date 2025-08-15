@@ -1,20 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { CommonModule, UpperCasePipe, CurrencyPipe, DatePipe } from '@angular/common';
 import { NavBarComponent } from '../navbar/navbar.component';
-import { CommonModule, UpperCasePipe, CurrencyPipe, DatePipe, NgFor } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { LibrosService, Libro } from '../../services/libros.service';
 import { DescuentoPipe } from '../../pipes/descuento.pipe';
-import { Observable } from 'rxjs';
+import { LibrosService } from '../../services/libros.service';
 
 @Component({
   selector: 'app-libros-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgFor, UpperCasePipe, CurrencyPipe, DatePipe, DescuentoPipe, NavBarComponent],
-  templateUrl: './libros-page.component.html'
+  imports: [CommonModule, NavBarComponent, UpperCasePipe, CurrencyPipe, DatePipe, DescuentoPipe],
+  templateUrl: './libros-page.component.html',
+  styleUrls: ['./libros-page.component.css']
 })
 export class LibrosPageComponent {
-  libros$!: Observable<Libro[]>;
-  descuento = 10;
-  constructor(private libros: LibrosService) {}
-  ngOnInit(){ this.libros$ = this.libros.getAll(); }
+  private librosSrv = inject(LibrosService);
+  libros = computed(() => this.librosSrv.libros());
 }

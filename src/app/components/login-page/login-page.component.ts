@@ -1,31 +1,42 @@
-import { Component } from '@angular/core';
-import { NavBarComponent } from '../navbar/navbar.component';
+import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { NavBarComponent } from '../navbar/navbar.component';
 import { AuthService } from '../../services/auth.service';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NavBarComponent],
-  templateUrl: './login-page.component.html'
+  imports: [NavBarComponent, ReactiveFormsModule, RouterLink, NgIf],
+  templateUrl: './login-page.component.html',
+  styleUrls: ['./login-page.component.css']
 })
 export class LoginPageComponent {
-  msg = '';
+  private fb = inject(FormBuilder);
+  private auth = inject(AuthService);
+  private router = inject(Router);
+
   form = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
 
-  constructor(private fb: FormBuilder, private auth: AuthService, private router: Router) {}
+  error = '';
 
   submit() {
-    if (this.form.invalid) return;
     const { email, password } = this.form.value;
-    this.auth.login(email!, password!).subscribe((ok: boolean) => {
-      if (!ok) { this.msg = 'Credenciales inválidas'; return; }
-      this.router.navigateByUrl('/libros');
-    });
+    if (this.form.invalid) {
+      this.error = 'Complete los campos correctamente.';
+      return;
+    }
+    const ok = this.auth.login(email!, password!);
+    if (ok) {
+      const redir = localStorage.getItem('redirectUrl') || '/libros';
+      localStorage.removeItem('redirectUrl');
+      this.router.navigateByUrl(redir);
+    } else {
+      this.error = 'Credenciales inválidas.';
+    }
   }
 }

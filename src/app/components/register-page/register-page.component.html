@@ -1,20 +1,21 @@
 <app-navbar></app-navbar>
-<main style="padding:16px">
+
+<div class="card">
   <h2>Registro</h2>
   <form [formGroup]="form" (ngSubmit)="submit()">
     <label>Nombre</label>
-    <input formControlName="name">
-    <div *ngIf="form.controls.name.touched && form.controls.name.invalid">Requerido, mínimo 3</div>
+    <input formControlName="name" placeholder="Tu nombre">
+    <small *ngIf="form.controls.name.touched && form.controls.name.invalid">Mínimo 3 caracteres</small>
 
     <label>Email</label>
-    <input type="email" formControlName="email">
-    <div *ngIf="form.controls.email.touched && form.controls.email.invalid">Email válido requerido</div>
+    <input formControlName="email" type="email" placeholder="tucorreo@dominio.com">
+    <small *ngIf="form.controls.email.touched && form.controls.email.invalid">Email válido</small>
 
     <label>Contraseña</label>
-    <input type="password" formControlName="password">
-    <div *ngIf="form.controls.password.touched && form.controls.password.invalid">Mínimo 6 caracteres</div>
+    <input formControlName="password" type="password" placeholder="mínimo 6 caracteres">
+    <small *ngIf="form.controls.password.touched && form.controls.password.invalid">Mínimo 6</small>
 
-    <button type="submit" [disabled]="form.invalid">Crear cuenta</button>
-    <p style="color:red" *ngIf="msg">{{ msg }}</p>
+    <button type="submit">Crear cuenta</button>
+    <p class="ok" *ngIf="msg">{{ msg }}</p>
   </form>
-</main>
+</div>

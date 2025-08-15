@@ -1,23 +1,51 @@
 <app-navbar></app-navbar>
-<main style="padding:16px">
-  <h2>Nuevo Libro</h2>
-  <form [formGroup]="form" (ngSubmit)="save()">
-    <label>Título</label>
-    <input formControlName="titulo">
-    <div *ngIf="form.controls.titulo.touched && form.controls.titulo.invalid">Requerido, mínimo 3</div>
 
-    <label>Autor</label>
-    <input formControlName="autor">
-    <div *ngIf="form.controls.autor.touched && form.controls.autor.invalid">Requerido</div>
+<div class="page">
+  <div class="card">
+    <h2>Registrar nuevo libro</h2>
 
-    <label>Año</label>
-    <input type="number" formControlName="anio">
-    <div *ngIf="form.controls.anio.touched && form.controls.anio.invalid">Mayor a 1900</div>
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <!-- TÍTULO -->
+      <label for="titulo">Título</label>
+      <input id="titulo" type="text" formControlName="titulo" placeholder="Ej. El principito" />
+      <small *ngIf="form.controls['titulo'].touched && form.controls['titulo'].errors?.['required']">
+        El título es requerido.
+      </small>
+      <small *ngIf="form.controls['titulo'].touched && form.controls['titulo'].errors?.['minlength']">
+        Mínimo 3 caracteres.
+      </small>
 
-    <label>Precio</label>
-    <input type="number" step="0.01" formControlName="precio">
-    <div *ngIf="form.controls.precio.touched && form.controls.precio.invalid">Mayor que 0</div>
+      <!-- AUTOR -->
+      <label for="autor">Autor</label>
+      <input id="autor" type="text" formControlName="autor" placeholder="Autor" />
+      <small *ngIf="form.controls['autor'].touched && form.controls['autor'].errors?.['required']">
+        El autor es requerido.
+      </small>
 
-    <button type="submit" [disabled]="form.invalid">Guardar</button>
-  </form>
-</main>
+      <!-- AÑO -->
+      <label for="anio">Año</label>
+      <input id="anio" type="number" formControlName="anio" placeholder="> 1900" />
+      <small *ngIf="form.controls['anio'].touched && form.controls['anio'].errors?.['required']">
+        El año es requerido.
+      </small>
+      <small *ngIf="form.controls['anio'].touched && form.controls['anio'].errors?.['min']">
+        Debe ser mayor a 1900.
+      </small>
+
+      <!-- PRECIO -->
+      <label for="precio">Precio</label>
+      <input id="precio" type="number" step="0.01" formControlName="precio" placeholder="> 0" />
+      <small *ngIf="form.controls['precio'].touched && form.controls['precio'].errors?.['required']">
+        El precio es requerido.
+      </small>
+      <small *ngIf="form.controls['precio'].touched && form.controls['precio'].errors?.['min']">
+        Debe ser mayor que 0.
+      </small>
+
+      <div class="actions">
+        <button type="button" routerLink="/libros">Cancelar</button>
+        <button type="submit" [disabled]="form.invalid">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>

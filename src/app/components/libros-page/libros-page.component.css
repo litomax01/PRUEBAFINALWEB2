@@ -1,0 +1,4 @@
+.wrap{max-width:900px;margin:20px auto;background:#fff;padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+th{color:#334155;font-weight:700}

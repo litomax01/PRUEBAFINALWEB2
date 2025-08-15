@@ -1,12 +1,19 @@
-<nav style="padding:12px; border-bottom:1px solid #ddd; display:flex; gap:12px;">
-  <a routerLink="/login" *ngIf="!(auth.loggedIn$ | async)">Login</a>
-  <a routerLink="/register" *ngIf="!(auth.loggedIn$ | async)">Registro</a>
+<nav class="nav">
+  <div class="brand"><a routerLink="/libros">Books</a></div>
 
-  <a routerLink="/libros" *ngIf="auth.loggedIn$ | async">Libros</a>
-  <a routerLink="/nuevo-libro" *ngIf="auth.loggedIn$ | async">Nuevo Libro</a>
+  <ul class="menu" *ngIf="loggedIn(); else guest">
+    <li><a routerLink="/libros">Libros</a></li>
+    <li><a routerLink="/nuevo-libro">Nuevo libro</a></li>
+    <li class="user" *ngIf="user$ | async as u">
+      {{ u.name || u.email }}
+    </li>
+    <li><button (click)="logout()">Cerrar sesión</button></li>
+  </ul>
 
-  <span style="margin-left:auto" *ngIf="auth.loggedIn$ | async">
-    {{ (auth.currentUser$ | async)?.name || (auth.currentUser$ | async)?.email }}
-    <button (click)="logout()" style="margin-left:12px;">Cerrar sesión</button>
-  </span>
+  <ng-template #guest>
+    <ul class="menu">
+      <li><a routerLink="/login">Login</a></li>
+      <li><a routerLink="/register">Registro</a></li>
+    </ul>
+  </ng-template>
 </nav>

@@ -1,16 +1,24 @@
 <app-navbar></app-navbar>
-<main style="padding:16px">
-  <h2>Login</h2>
-  <form [formGroup]="form" (ngSubmit)="submit()">
+
+<section class="center-card">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="card">
+    <h2>Iniciar sesión</h2>
+
     <label>Email</label>
-    <input type="email" formControlName="email">
-    <div *ngIf="form.controls.email.touched && form.controls.email.invalid">Email válido requerido</div>
+    <input type="email" formControlName="email" placeholder="correo@ejemplo.com" />
+    <small *ngIf="form.controls.email.touched && form.controls.email.invalid">
+      Email requerido y válido
+    </small>
 
     <label>Contraseña</label>
-    <input type="password" formControlName="password">
-    <div *ngIf="form.controls.password.touched && form.controls.password.invalid">Mínimo 6 caracteres</div>
+    <input type="password" formControlName="password" placeholder="mínimo 6 caracteres" />
+    <small *ngIf="form.controls.password.touched && form.controls.password.invalid">
+      Mínimo 6 caracteres
+    </small>
 
-    <button type="submit" [disabled]="form.invalid">Ingresar</button>
-    <p style="color:red" *ngIf="msg">{{ msg }}</p>
+    <button type="submit">Entrar</button>
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <a routerLink="/register">¿No tienes cuenta? Regístrate</a>
   </form>
-</main>
+</section>
